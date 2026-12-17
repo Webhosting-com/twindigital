@@ -170,3 +170,32 @@ footer a:hover{color:var(--khaki-dk)}
 .phone.p1{left:0}
 .phone.p2{right:0;bottom:-24px;width:17%}
 @media (max-width:640px){.showcase{margin-top:44px;padding:0 0 36px}.browser{width:100%}.phone{width:30%;border-width:5px;border-radius:20px}.phone.p1{left:-4px}.phone.p2{display:none}}
+
+/* ===== Mint Code brand ===== */
+html[data-theme=mint]{--ink:#0B1514;--ink-2:#13211F;--khaki:#34D399;--khaki-lt:#A7F3D0;--khaki-dk:#0E7A57;--paper:#F1F8F5;--line:#DCE9E4;--muted:#55635F;--on-acc:#0B1514;--soft:#B9C7C3}
+.tdmark{width:40px;height:40px;flex-shrink:0}
+.tdmark path{fill:none;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.tdmark .t{stroke:var(--white)}
+.tdmark .d{stroke:var(--khaki)}
+footer .tdmark .t{stroke:var(--ink)}
+.top{background:var(--ink);border-bottom-color:rgba(255,255,255,.08);backdrop-filter:none}
+.top .brand{color:var(--white)}
+.top .brand small{color:var(--khaki)}
+.nav a{color:var(--white)}
+.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.1)}
+.nav a.btn,.nav a.btn:hover{background:var(--khaki);border-color:var(--khaki);color:var(--on-acc)}
+.menu-btn span{background:var(--white)}
+@media (max-width:760px){.nav{background:var(--ink);border-bottom-color:rgba(255,255,255,.08)}.nav a{border-bottom-color:rgba(255,255,255,.08)}}
+.hero,.page-hero{background:var(--ink);color:var(--white)}
+.page-hero{padding-bottom:72px}
+.hero .lead,.page-hero .lead{color:var(--soft)}
+.hero .eyebrow,.page-hero .eyebrow{color:var(--khaki)}
+.hero h1 em{color:var(--khaki)}
+.hero .btn{background:var(--khaki);border-color:var(--khaki);color:var(--on-acc)}
+.hero .btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:var(--white)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.page-hero + section{padding-top:56px!important}
+.btn.khaki,.plan.feature .btn{color:var(--on-acc)}
+.tag,.offer{color:var(--on-acc)}
+.band .btn.khaki{color:var(--on-acc)}
+.browser{border-color:rgba(255,255,255,.12)}
