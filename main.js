@@ -2,7 +2,7 @@
 window.TD_CONFIG = Object.assign({
   WHATSAPP: '447742012353',
   BOT_WEBHOOK_URL: '',
-  NOTIFY_EMAIL: 'twindigital@outlook.com',
+  NOTIFY_EMAIL: 'twindigitalweb.co@gmail.com',
   CC_EMAIL: 'theaudiobox.pr@gmail.com'
 }, window.TD_CONFIG || {});
 (function () {
