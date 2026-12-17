@@ -11,6 +11,19 @@ window.TD_CONFIG = Object.assign({
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var wa = function (text) { return 'https://wa.me/' + CFG.WHATSAPP + '?text=' + encodeURIComponent(text); };
 
+  // Limited offer: countdown, then back to full price when it ends
+  var offer = $('[data-offer]');
+  if (offer) {
+    var end = Date.parse(offer.dataset.end), cd = $('[data-countdown]', offer), pr = $('[data-offer-price]');
+    var tick = function () {
+      var ms = end - Date.now();
+      if (ms <= 0) { offer.remove(); if (pr) pr.innerHTML = pr.dataset.full + '<small> one-off</small>'; clearInterval(timer); return; }
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      cd.textContent = d + 'd ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's left';
+    };
+    var timer = setInterval(tick, 1000); tick();
+  }
+
   // Mobile menu
   var btn = $('.menu-btn'), nav = $('#nav');
   if (btn) btn.addEventListener('click', function () {
@@ -75,7 +88,7 @@ window.TD_CONFIG = Object.assign({
       var mode = 'mail';
       if (CFG.BOT_WEBHOOK_URL) { try { var r = await fetch(CFG.BOT_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(data) }); if (r.ok) mode = 'bot'; } catch (_) {} }
       if (mode === 'mail') {
-        var body = ['NEW QUOTE REQUEST', '', 'Name: ' + data.name, 'Business: ' + data.business, 'Email: ' + data.email, 'Phone: ' + data.phone, '', 'Business type: ' + data.businessType, 'Package: ' + data.package, 'Current site: ' + (data.currentSite || '-'), '', 'Details:', data.details].join('\n');
+        var body = ['NEW QUOTE REQUEST', '', 'Name: ' + data.name, 'Business: ' + data.business, 'Email: ' + data.email, 'Phone: ' + data.phone, '', 'Business type: ' + data.businessType, 'Package: ' + data.package + (data.package === 'Professional' && Date.now() < Date.parse('2027-01-10T23:59:59Z') ? ' (offer: £440, 20% off until 10 Jan)' : ''), 'Current site: ' + (data.currentSite || '-'), '', 'Details:', data.details].join('\n');
         location.href = 'mailto:' + CFG.NOTIFY_EMAIL + '?cc=' + CFG.CC_EMAIL + '&subject=' + encodeURIComponent('Quote request - ' + data.business + ' (' + data.name + ')') + '&body=' + encodeURIComponent(body);
       }
       done(mode);

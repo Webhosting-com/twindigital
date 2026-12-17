@@ -149,3 +149,11 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--ink);text-decoration:none;font-weight:500}
 footer a:hover{color:var(--khaki-dk)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* limited offer */
+.was{font-size:.5em;font-weight:500;color:#9A9B8C;text-decoration-thickness:2px;margin-right:6px;vertical-align:middle}
+.offer{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:var(--khaki);color:var(--ink)}
+.offer b{font-family:var(--display);font-size:15px}
+.offer span{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.offer-banner{background:var(--khaki);color:var(--ink);text-align:center;font-weight:600;font-size:14px;padding:10px 16px}
+.offer-banner a{color:var(--ink)}
